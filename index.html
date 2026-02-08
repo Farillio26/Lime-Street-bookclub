@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lime Street Book Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --orange: #FF5F3C;
+            --green: #005852;
+            --coral: #F98C74;
+            --cream: #FFF8F5;
+            --white: #FFFFFF;
+            --text-dark: #2D3436;
+            --text-light: #636E72;
+            --gold: #F4B942;
+            --silver: #A8A8A8;
+            --bronze: #CD7F32;
+            --shadow: 0 4px 20px rgba(0, 88, 82, 0.12);
+            --shadow-hover: 0 8px 30px rgba(0, 88, 82, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, #fff 50%, var(--cream) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        .header {
+            background: var(--green);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            height: 50px;
+            border-radius: 8px;
+        }
+
+        .header h1 {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .member-select {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .member-select label {
+            color: var(--white);
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .member-select select {
+            padding: 0.5rem 1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.15);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .member-select select:hover {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .member-select select option {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: var(--white);
+            padding: 0.5rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab {
+            padding: 0.75rem 1.25rem;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            color: var(--green);
+            background: var(--cream);
+        }
+
+        .tab.active {
+            background: var(--orange);
+            color: var(--white);
+        }
+
+        /* Panels */
+        .panel {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--green);
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-top: 0.25rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Current Book Section */
+        .current-book {
+            background: linear-gradient(135deg, var(--green) 0%, #007a70 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .current-book h2 {
+            font-size: 1rem;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .current-book .book-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .current-book .book-author {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .current-book .suggested-by {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .next-meeting {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Book Card */
+        .book-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--coral);
+        }
+
+        .book-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .book-card.winner {
+            border-left-color: var(--gold);
+            background: linear-gradient(135deg, #FFFBEB 0%, var(--white) 100%);
+        }
+
+        .book-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 0.5rem;
+        }
+
+        .book-card .author {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .book-card .suggested-by {
+            font-size: 0.85rem;
+            color: var(--coral);
+            margin-bottom: 0.75rem;
+        }
+
+        .book-card .month-read {
+            font-size: 0.85rem;
+            color: var(--green);
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .book-card .description {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .book-card .avg-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .book-card .avg-rating .stars {
+            color: var(--orange);
+        }
+
+        .book-card .avg-rating .score {
+            font-weight: 600;
+            color: var(--orange);
+        }
+
+        /* Vote Section */
+        .vote-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .vote-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .vote-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--green);
+            background: transparent;
+            color: var(--green);
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .vote-btn:hover {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .vote-btn.voted {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .vote-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .vote-count {
+            font-weight: 600;
+            color: var(--orange);
+            font-size: 1.1rem;
+        }
+
+        .voters-list {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .select-winner-btn {
+            padding: 0.4rem 0.8rem;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .select-winner-btn:hover {
+            background: var(--gold);
+            color: var(--white);
+        }
+
+        /* Review Card */
+        .review-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--green);
+        }
+
+        .review-card .book-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 0.25rem;
+        }
+
+        .review-card .book-author {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stars {
+            color: var(--orange);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+        }
+
+        .review-text {
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .reviewer {
+            font-weight: 500;
+            color: var(--coral);
+        }
+
+        /* Forms */
+        .form-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .form-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(0, 88, 82, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 0.25rem;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: var(--orange);
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: var(--white);
+            border: none;
+            padding: 0.85rem 2rem;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #e5533a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 95, 60, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #004a45;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Delete Button */
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.25rem;
+            transition: color 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            color: #e74c3c;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--green);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow-hover);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Year Filter */
+        .year-filter {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .year-filter label {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .year-filter select {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--green);
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            color: var(--green);
+            cursor: pointer;
+        }
+
+        /* Favourites Section */
+        .favourites-podium {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .podium-item {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            width: 280px;
+            transition: transform 0.3s ease;
+        }
+
+        .podium-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .podium-item.gold {
+            border-top: 5px solid var(--gold);
+            order: 2;
+        }
+
+        .podium-item.silver {
+            border-top: 5px solid var(--silver);
+            order: 1;
+        }
+
+        .podium-item.bronze {
+            border-top: 5px solid var(--bronze);
+            order: 3;
+        }
+
+        .podium-rank {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .podium-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 0.25rem;
+        }
+
+        .podium-item .author {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .podium-item .suggested-by {
+            font-size: 0.8rem;
+            color: var(--coral);
+            margin-bottom: 0.75rem;
+        }
+
+        .podium-item .rating {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        .podium-item .rating small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .stat-card .label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Month Groups */
+        .month-group {
+            margin-bottom: 2rem;
+        }
+
+        .month-group h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--green);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--cream);
+        }
+
+        /* Admin Notice */
+        .admin-notice {
+            background: #FFF3CD;
+            border: 1px solid #FFECB5;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .tabs {
+                width: 100%;
+            }
+
+            .tab {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .favourites-podium {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .podium-item {
+                order: unset !important;
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <img src="logo.png" alt="Logo" class="logo">
+            <h1>Lime Street Book Club</h1>
+        </div>
+        <div class="member-select">
+            <label for="currentMember">You are:</label>
+            <select id="currentMember">
+                <option value="">Select your name...</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="container">
+        <nav class="tabs">
+            <button class="tab active" data-tab="voting">🗳️ Vote for Next</button>
+            <button class="tab" data-tab="history">📖 Reading History</button>
+            <button class="tab" data-tab="reviews">⭐ Reviews</button>
+            <button class="tab" data-tab="suggest">➕ Suggest</button>
+            <button class="tab" data-tab="review">✍️ Write Review</button>
+            <button class="tab" data-tab="favourites">🏆 Favourites</button>
+        </nav>
+
+        <!-- Voting Panel -->
+        <section id="voting" class="panel active">
+            <div class="current-book" id="currentBookSection" style="display: none;">
+                <h2>📖 Currently Reading</h2>
+                <div class="book-name" id="currentBookTitle">-</div>
+                <div class="book-author" id="currentBookAuthor">-</div>
+                <div class="suggested-by" id="currentBookSuggestor">-</div>
+                <div class="next-meeting">
+                    <span>📅</span>
+                    <span id="nextMeeting">Next meeting: -</span>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Vote for Next Month's Book</h2>
+                    <p class="section-subtitle">Vote for the book you'd like us to read next. The winner will be selected at the monthly meeting.</p>
+                </div>
+            </div>
+
+            <div class="admin-notice" id="adminNotice" style="display: none;">
+                <strong>📋 Organiser:</strong> Click "Select as Winner" on the chosen book after voting closes to move it to the reading history.
+            </div>
+
+            <div class="cards-grid" id="suggestionsGrid">
+                <div class="empty-state">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <p>No book suggestions yet. Be the first to suggest one!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reading History Panel -->
+        <section id="history" class="panel">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Reading History</h2>
+                    <p class="section-subtitle">All the books we've read together</p>
+                </div>
+                <div class="year-filter">
+                    <label for="historyYear">Year:</label>
+                    <select id="historyYear">
+                        <option value="all">All Years</option>
+                    </select>
+                </div>
+            </div>
+            <div id="historyContainer">
+                <div class="empty-state">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <p>No books in reading history yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Panel -->
+        <section id="reviews" class="panel">
+            <div class="section-header">
+                <h2 class="section-title">Book Reviews</h2>
+            </div>
+            <div class="cards-grid" id="reviewsGrid">
+                <div class="empty-state">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                    </svg>
+                    <p>No reviews yet. Share your thoughts on books we've read!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suggest Book Panel -->
+        <section id="suggest" class="panel">
+            <div class="form-card">
+                <h3>Suggest a Book</h3>
+                <form id="suggestForm">
+                    <div class="form-group">
+                        <label for="bookTitle">Book Title *</label>
+                        <input type="text" id="bookTitle" required placeholder="Enter the book title">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookAuthor">Author *</label>
+                        <input type="text" id="bookAuthor" required placeholder="Enter the author's name">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookDescription">Why should we read this?</label>
+                        <textarea id="bookDescription" placeholder="Tell us why you think the club would enjoy this book..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Suggestion</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Write Review Panel -->
+        <section id="review" class="panel">
+            <div class="form-card">
+                <h3>Write a Review</h3>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="reviewBookSelect">Select Book *</label>
+                        <select id="reviewBookSelect" required>
+                            <option value="">Choose a book from our reading history...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Rating *</label>
+                        <div class="star-rating" id="starRating">
+                            <input type="radio" name="rating" value="5" id="star5">
+                            <label for="star5">★</label>
+                            <input type="radio" name="rating" value="4" id="star4">
+                            <label for="star4">★</label>
+                            <input type="radio" name="rating" value="3" id="star3">
+                            <label for="star3">★</label>
+                            <input type="radio" name="rating" value="2" id="star2">
+                            <label for="star2">★</label>
+                            <input type="radio" name="rating" value="1" id="star1">
+                            <label for="star1">★</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText">Your Review *</label>
+                        <textarea id="reviewText" required placeholder="Share your thoughts on this book..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Favourites Panel -->
+        <section id="favourites" class="panel">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">🏆 Year in Review</h2>
+                    <p class="section-subtitle">Our top-rated books based on member reviews</p>
+                </div>
+                <div class="year-filter">
+                    <label for="favouritesYear">Year:</label>
+                    <select id="favouritesYear">
+                        <option value="all">All Time</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="number" id="statBooks">0</div>
+                    <div class="label">Books Read</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="statReviews">0</div>
+                    <div class="label">Reviews Written</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number" id="statAvgRating">-</div>
+                    <div class="label">Average Rating</div>
+                </div>
+            </div>
+
+            <div class="favourites-podium" id="podium">
+                <div class="empty-state" style="width: 100%;">
+                    <p>Read and review some books to see the favourites!</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--green); margin-bottom: 1rem;">All Ratings</h3>
+            <div class="cards-grid" id="allRatingsGrid"></div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast">Saved successfully!</div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>
+        // ========================================
+        // FIREBASE CONFIGURATION
+        // ========================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyDmYSylRbUcUtroz79ydr-7gi-QaSx9pKs",
+            authDomain: "bookclub-72b05.firebaseapp.com",
+            databaseURL: "https://bookclub-72b05-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "bookclub-72b05",
+            storageBucket: "bookclub-72b05.firebasestorage.app",
+            messagingSenderId: "565750309974",
+            appId: "1:565750309974:web:88e53411e523799618c7f7"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        // ========================================
+        // MEMBER LIST - Update with your 18 members
+        // ========================================
+        const MEMBERS = [
+            "Aliyah", "Arabella", "Dalila", "Dee", "Giga",
+            "James C", "James O", "Katharine", "Kaitlin", "Laurie",
+            "Mark", "Merlie", "Thasha", "Praag", "Sheiba", "Tom", "Will"
+        ];
+
+        // Set the organiser who can select winners
+        const ORGANISER = "Dalila";
+
+        // ========================================
+        // APP STATE
+        // ========================================
+        let currentMember = localStorage.getItem('bookclub_member') || '';
+        let suggestions = {};
+        let reviews = {};
+        let readingHistory = {};
+        let currentBook = null;
+
+        // ========================================
+        // DOM ELEMENTS
+        // ========================================
+        const memberSelect = document.getElementById('currentMember');
+        const suggestionsGrid = document.getElementById('suggestionsGrid');
+        const reviewsGrid = document.getElementById('reviewsGrid');
+        const historyContainer = document.getElementById('historyContainer');
+        const suggestForm = document.getElementById('suggestForm');
+        const reviewForm = document.getElementById('reviewForm');
+        const toast = document.getElementById('toast');
+        const adminNotice = document.getElementById('adminNotice');
+
+        // ========================================
+        // INITIALIZATION
+        // ========================================
+        function init() {
+            populateMemberSelect();
+            setupTabs();
+            setupForms();
+            setupFirebaseListeners();
+            updateAdminVisibility();
+        }
+
+        function populateMemberSelect() {
+            MEMBERS.forEach(member => {
+                const option = document.createElement('option');
+                option.value = member;
+                option.textContent = member;
+                if (member === currentMember) option.selected = true;
+                memberSelect.appendChild(option);
+            });
+
+            memberSelect.addEventListener('change', (e) => {
+                currentMember = e.target.value;
+                localStorage.setItem('bookclub_member', currentMember);
+                renderSuggestions();
+                renderReviews();
+                updateAdminVisibility();
+            });
+        }
+
+        function updateAdminVisibility() {
+            adminNotice.style.display = currentMember === ORGANISER ? 'block' : 'none';
+        }
+
+        function setupTabs() {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                });
+            });
+        }
+
+        function setupForms() {
+            suggestForm.addEventListener('submit', handleSuggestSubmit);
+            reviewForm.addEventListener('submit', handleReviewSubmit);
+            
+            document.getElementById('historyYear').addEventListener('change', renderHistory);
+            document.getElementById('favouritesYear').addEventListener('change', renderFavourites);
+        }
+
+        // ========================================
+        // FIREBASE LISTENERS
+        // ========================================
+        function setupFirebaseListeners() {
+            database.ref('suggestions').on('value', (snapshot) => {
+                suggestions = snapshot.val() || {};
+                renderSuggestions();
+            });
+
+            database.ref('reviews').on('value', (snapshot) => {
+                reviews = snapshot.val() || {};
+                renderReviews();
+                renderFavourites();
+            });
+
+            database.ref('readingHistory').on('value', (snapshot) => {
+                readingHistory = snapshot.val() || {};
+                renderHistory();
+                populateBookSelect();
+                populateYearFilters();
+                renderFavourites();
+            });
+
+            database.ref('currentBook').on('value', (snapshot) => {
+                currentBook = snapshot.val();
+                updateCurrentBookSection();
+            });
+        }
+
+        // ========================================
+        // RENDER FUNCTIONS
+        // ========================================
+        function renderSuggestions() {
+            const suggestionsList = Object.entries(suggestions);
+            
+            if (suggestionsList.length === 0) {
+                suggestionsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                        <p>No book suggestions yet. Be the first to suggest one!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort by vote count
+            suggestionsList.sort((a, b) => {
+                const votesA = Object.keys(a[1].votes || {}).length;
+                const votesB = Object.keys(b[1].votes || {}).length;
+                return votesB - votesA;
+            });
+
+            suggestionsGrid.innerHTML = suggestionsList.map(([id, suggestion]) => {
+                const votes = suggestion.votes || {};
+                const voterNames = Object.keys(votes);
+                const voteCount = voterNames.length;
+                const hasVoted = currentMember && votes[currentMember];
+                const canDelete = suggestion.suggestedBy === currentMember;
+                const isOrganiser = currentMember === ORGANISER;
+
+                return `
+                    <div class="book-card">
+                        <div class="card-header">
+                            <div>
+                                <h3>${escapeHtml(suggestion.title)}</h3>
+                                <p class="author">by ${escapeHtml(suggestion.author)}</p>
+                                <p class="suggested-by">📚 Suggested by ${escapeHtml(suggestion.suggestedBy)}</p>
+                            </div>
+                            ${canDelete ? `<button class="delete-btn" onclick="deleteSuggestion('${id}')" title="Delete">×</button>` : ''}
+                        </div>
+                        ${suggestion.description ? `<p class="description">${escapeHtml(suggestion.description)}</p>` : ''}
+                        <div class="vote-section">
+                            <div class="vote-left">
+                                <button class="vote-btn ${hasVoted ? 'voted' : ''}" onclick="toggleVote('${id}')" ${!currentMember ? 'disabled' : ''}>
+                                    ${hasVoted ? '✓ Voted' : '👍 Vote'}
+                                </button>
+                                <span class="vote-count">${voteCount} vote${voteCount !== 1 ? 's' : ''}</span>
+                            </div>
+                            ${isOrganiser ? `<button class="select-winner-btn" onclick="selectWinner('${id}')">🏆 Select as Winner</button>` : ''}
+                        </div>
+                        ${voterNames.length > 0 ? `<p class="voters-list">Voters: ${voterNames.join(', ')}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderHistory() {
+            const selectedYear = document.getElementById('historyYear').value;
+            let historyList = Object.entries(readingHistory);
+            
+            if (selectedYear !== 'all') {
+                historyList = historyList.filter(([id, book]) => {
+                    const year = new Date(book.monthRead + '-01').getFullYear();
+                    return year.toString() === selectedYear;
+                });
+            }
+
+            if (historyList.length === 0) {
+                historyContainer.innerHTML = `
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                        <p>No books in reading history${selectedYear !== 'all' ? ' for ' + selectedYear : ''}.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort by month (newest first)
+            historyList.sort((a, b) => b[1].monthRead.localeCompare(a[1].monthRead));
+
+            // Group by month
+            const grouped = {};
+            historyList.forEach(([id, book]) => {
+                const monthKey = book.monthRead;
+                if (!grouped[monthKey]) grouped[monthKey] = [];
+                grouped[monthKey].push([id, book]);
+            });
+
+            historyContainer.innerHTML = Object.entries(grouped).map(([month, books]) => {
+                const monthDate = new Date(month + '-01');
+                const monthName = monthDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+                
+                return `
+                    <div class="month-group">
+                        <h3>📅 ${monthName}</h3>
+                        <div class="cards-grid">
+                            ${books.map(([id, book]) => {
+                                const bookReviews = Object.values(reviews).filter(r => r.bookId === id);
+                                const avgRating = bookReviews.length > 0 
+                                    ? (bookReviews.reduce((sum, r) => sum + r.rating, 0) / bookReviews.length).toFixed(1)
+                                    : null;
+                                
+                                return `
+                                    <div class="book-card">
+                                        <h3>${escapeHtml(book.title)}</h3>
+                                        <p class="author">by ${escapeHtml(book.author)}</p>
+                                        <p class="suggested-by">📚 Suggested by ${escapeHtml(book.suggestedBy)}</p>
+                                        ${avgRating ? `
+                                            <div class="avg-rating">
+                                                <span class="stars">${'★'.repeat(Math.round(avgRating))}${'☆'.repeat(5 - Math.round(avgRating))}</span>
+                                                <span class="score">${avgRating}/5</span>
+                                                <span>(${bookReviews.length} review${bookReviews.length !== 1 ? 's' : ''})</span>
+                                            </div>
+                                        ` : '<p style="font-size: 0.85rem; color: var(--text-light);">No reviews yet</p>'}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderReviews() {
+            const reviewsList = Object.entries(reviews);
+            
+            if (reviewsList.length === 0) {
+                reviewsGrid.innerHTML = `
+                    <div class="empty-state">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                        <p>No reviews yet. Share your thoughts on books we've read!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort by date (newest first)
+            reviewsList.sort((a, b) => new Date(b[1].date) - new Date(a[1].date));
+
+            reviewsGrid.innerHTML = reviewsList.map(([id, review]) => {
+                const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+                const canDelete = review.reviewer === currentMember;
+                const book = readingHistory[review.bookId] || { title: review.bookTitle || 'Unknown', author: review.bookAuthor || '' };
+
+                return `
+                    <div class="review-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="book-title">${escapeHtml(book.title)}</h3>
+                                <p class="book-author">by ${escapeHtml(book.author)}</p>
+                            </div>
+                            ${canDelete ? `<button class="delete-btn" onclick="deleteReview('${id}')" title="Delete">×</button>` : ''}
+                        </div>
+                        <div class="stars">${stars}</div>
+                        <p class="review-text">${escapeHtml(review.text)}</p>
+                        <div class="review-meta">
+                            <span class="reviewer">${escapeHtml(review.reviewer)}</span>
+                            <span>${formatDate(review.date)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderFavourites() {
+            const selectedYear = document.getElementById('favouritesYear').value;
+            let historyList = Object.entries(readingHistory);
+            
+            if (selectedYear !== 'all') {
+                historyList = historyList.filter(([id, book]) => {
+                    const year = new Date(book.monthRead + '-01').getFullYear();
+                    return year.toString() === selectedYear;
+                });
+            }
+
+            // Calculate ratings for each book
+            const booksWithRatings = historyList.map(([id, book]) => {
+                const bookReviews = Object.values(reviews).filter(r => r.bookId === id);
+                const avgRating = bookReviews.length > 0 
+                    ? bookReviews.reduce((sum, r) => sum + r.rating, 0) / bookReviews.length
+                    : 0;
+                return { id, ...book, avgRating, reviewCount: bookReviews.length };
+            }).filter(b => b.reviewCount > 0);
+
+            // Sort by rating
+            booksWithRatings.sort((a, b) => b.avgRating - a.avgRating);
+
+            // Update stats
+            const totalBooks = historyList.length;
+            const relevantReviews = selectedYear === 'all' 
+                ? Object.values(reviews)
+                : Object.values(reviews).filter(r => {
+                    const book = readingHistory[r.bookId];
+                    if (!book) return false;
+                    const year = new Date(book.monthRead + '-01').getFullYear();
+                    return year.toString() === selectedYear;
+                });
+            
+            const totalReviews = relevantReviews.length;
+            const avgRating = totalReviews > 0 
+                ? (relevantReviews.reduce((sum, r) => sum + r.rating, 0) / totalReviews).toFixed(1)
+                : '-';
+
+            document.getElementById('statBooks').textContent = totalBooks;
+            document.getElementById('statReviews').textContent = totalReviews;
+            document.getElementById('statAvgRating').textContent = avgRating;
+
+            // Render podium
+            const podium = document.getElementById('podium');
+            if (booksWithRatings.length === 0) {
+                podium.innerHTML = `
+                    <div class="empty-state" style="width: 100%;">
+                        <p>Read and review some books to see the favourites!</p>
+                    </div>
+                `;
+            } else {
+                const medals = ['🥇', '🥈', '🥉'];
+                const classes = ['gold', 'silver', 'bronze'];
+                
+                podium.innerHTML = booksWithRatings.slice(0, 3).map((book, index) => `
+                    <div class="podium-item ${classes[index]}">
+                        <div class="podium-rank">${medals[index]}</div>
+                        <h3>${escapeHtml(book.title)}</h3>
+                        <p class="author">by ${escapeHtml(book.author)}</p>
+                        <p class="suggested-by">Suggested by ${escapeHtml(book.suggestedBy)}</p>
+                        <div class="rating">${book.avgRating.toFixed(1)} <small>/ 5</small></div>
+                        <p style="font-size: 0.8rem; color: var(--text-light);">${book.reviewCount} review${book.reviewCount !== 1 ? 's' : ''}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Render all ratings
+            const allRatingsGrid = document.getElementById('allRatingsGrid');
+            if (booksWithRatings.length > 3) {
+                allRatingsGrid.innerHTML = booksWithRatings.slice(3).map((book, index) => `
+                    <div class="book-card">
+                        <h3>#${index + 4} ${escapeHtml(book.title)}</h3>
+                        <p class="author">by ${escapeHtml(book.author)}</p>
+                        <p class="suggested-by">Suggested by ${escapeHtml(book.suggestedBy)}</p>
+                        <div class="avg-rating">
+                            <span class="stars">${'★'.repeat(Math.round(book.avgRating))}${'☆'.repeat(5 - Math.round(book.avgRating))}</span>
+                            <span class="score">${book.avgRating.toFixed(1)}/5</span>
+                            <span>(${book.reviewCount} review${book.reviewCount !== 1 ? 's' : ''})</span>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                allRatingsGrid.innerHTML = '';
+            }
+        }
+
+        function updateCurrentBookSection() {
+            const section = document.getElementById('currentBookSection');
+            if (currentBook && currentBook.title) {
+                section.style.display = 'block';
+                document.getElementById('currentBookTitle').textContent = currentBook.title;
+                document.getElementById('currentBookAuthor').textContent = `by ${currentBook.author}`;
+                document.getElementById('currentBookSuggestor').textContent = `📚 Suggested by ${currentBook.suggestedBy}`;
+                if (currentBook.nextMeeting) {
+                    document.getElementById('nextMeeting').textContent = `Next meeting: ${formatDate(currentBook.nextMeeting)}`;
+                }
+            } else {
+                section.style.display = 'none';
+            }
+        }
+
+        function populateBookSelect() {
+            const select = document.getElementById('reviewBookSelect');
+            const currentValue = select.value;
+            
+            // Keep first option
+            select.innerHTML = '<option value="">Choose a book from our reading history...</option>';
+            
+            // Sort by month (newest first)
+            const historyList = Object.entries(readingHistory);
+            historyList.sort((a, b) => b[1].monthRead.localeCompare(a[1].monthRead));
+            
+            historyList.forEach(([id, book]) => {
+                const monthDate = new Date(book.monthRead + '-01');
+                const monthName = monthDate.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = `${book.title} by ${book.author} (${monthName})`;
+                select.appendChild(option);
+            });
+            
+            // Restore selection if still valid
+            if (currentValue && readingHistory[currentValue]) {
+                select.value = currentValue;
+            }
+        }
+
+        function populateYearFilters() {
+            const years = new Set();
+            Object.values(readingHistory).forEach(book => {
+                const year = new Date(book.monthRead + '-01').getFullYear();
+                years.add(year);
+            });
+            
+            const sortedYears = Array.from(years).sort((a, b) => b - a);
+            
+            ['historyYear', 'favouritesYear'].forEach(selectId => {
+                const select = document.getElementById(selectId);
+                const currentValue = select.value;
+                
+                // Keep "All" option
+                select.innerHTML = selectId === 'favouritesYear' 
+                    ? '<option value="all">All Time</option>'
+                    : '<option value="all">All Years</option>';
+                
+                sortedYears.forEach(year => {
+                    const option = document.createElement('option');
+                    option.value = year;
+                    option.textContent = year;
+                    select.appendChild(option);
+                });
+                
+                // Restore selection
+                if (currentValue && (currentValue === 'all' || sortedYears.includes(parseInt(currentValue)))) {
+                    select.value = currentValue;
+                }
+            });
+        }
+
+        // ========================================
+        // FORM HANDLERS
+        // ========================================
+        function handleSuggestSubmit(e) {
+            e.preventDefault();
+            
+            if (!currentMember) {
+                showToast('Please select your name first!');
+                return;
+            }
+
+            const title = document.getElementById('bookTitle').value.trim();
+            const author = document.getElementById('bookAuthor').value.trim();
+            const description = document.getElementById('bookDescription').value.trim();
+
+            const newSuggestion = {
+                title,
+                author,
+                description,
+                suggestedBy: currentMember,
+                date: new Date().toISOString(),
+                votes: {}
+            };
+
+            database.ref('suggestions').push(newSuggestion);
+            
+            suggestForm.reset();
+            showToast('Book suggestion added!');
+            
+            document.querySelector('[data-tab="voting"]').click();
+        }
+
+        function handleReviewSubmit(e) {
+            e.preventDefault();
+            
+            if (!currentMember) {
+                showToast('Please select your name first!');
+                return;
+            }
+
+            const bookId = document.getElementById('reviewBookSelect').value;
+            if (!bookId) {
+                showToast('Please select a book!');
+                return;
+            }
+
+            const rating = document.querySelector('input[name="rating"]:checked');
+            if (!rating) {
+                showToast('Please select a rating!');
+                return;
+            }
+
+            const text = document.getElementById('reviewText').value.trim();
+            const book = readingHistory[bookId];
+
+            const newReview = {
+                bookId,
+                bookTitle: book.title,
+                bookAuthor: book.author,
+                rating: parseInt(rating.value),
+                text,
+                reviewer: currentMember,
+                date: new Date().toISOString()
+            };
+
+            database.ref('reviews').push(newReview);
+            
+            reviewForm.reset();
+            showToast('Review submitted!');
+            
+            document.querySelector('[data-tab="reviews"]').click();
+        }
+
+        // ========================================
+        // ACTIONS
+        // ========================================
+        function toggleVote(suggestionId) {
+            if (!currentMember) {
+                showToast('Please select your name first!');
+                return;
+            }
+
+            const voteRef = database.ref(`suggestions/${suggestionId}/votes/${currentMember}`);
+            
+            voteRef.once('value').then((snapshot) => {
+                if (snapshot.exists()) {
+                    voteRef.remove();
+                } else {
+                    voteRef.set(true);
+                }
+            });
+        }
+
+        function selectWinner(suggestionId) {
+            if (currentMember !== ORGANISER) {
+                showToast('Only the organiser can select winners!');
+                return;
+            }
+
+            const suggestion = suggestions[suggestionId];
+            if (!suggestion) return;
+
+            // Ask for the month
+            const today = new Date();
+            const defaultMonth = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
+            const monthRead = prompt('Enter the month for this book (YYYY-MM):', defaultMonth);
+            
+            if (!monthRead || !/^\d{4}-\d{2}$/.test(monthRead)) {
+                showToast('Invalid month format. Please use YYYY-MM');
+                return;
+            }
+
+            // Ask for next meeting date
+            const nextMeeting = prompt('Enter the next meeting date (YYYY-MM-DD) or leave blank:');
+
+            // Move to reading history
+            const historyEntry = {
+                title: suggestion.title,
+                author: suggestion.author,
+                suggestedBy: suggestion.suggestedBy,
+                monthRead: monthRead,
+                dateAdded: new Date().toISOString()
+            };
+
+            database.ref('readingHistory').push(historyEntry);
+
+            // Set as current book
+            database.ref('currentBook').set({
+                title: suggestion.title,
+                author: suggestion.author,
+                suggestedBy: suggestion.suggestedBy,
+                nextMeeting: nextMeeting || null
+            });
+
+            // Remove from suggestions
+            database.ref(`suggestions/${suggestionId}`).remove();
+
+            showToast(`"${suggestion.title}" added to reading history!`);
+        }
+
+        function deleteSuggestion(id) {
+            if (confirm('Are you sure you want to delete this suggestion?')) {
+                database.ref(`suggestions/${id}`).remove();
+                showToast('Suggestion deleted');
+            }
+        }
+
+        function deleteReview(id) {
+            if (confirm('Are you sure you want to delete this review?')) {
+                database.ref(`reviews/${id}`).remove();
+                showToast('Review deleted');
+            }
+        }
+
+        // ========================================
+        // UTILITIES
+        // ========================================
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-GB', { 
+                day: 'numeric', 
+                month: 'short', 
+                year: 'numeric' 
+            });
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
